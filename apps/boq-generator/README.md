@@ -1,28 +1,40 @@
-# BOQ Generator
+# Makaan.ai — BOQ Generator
 
-An independently buildable tool for preparing construction Bills of Quantities.
+A Windows desktop application that converts a room and openings schedule into a preliminary Bill of Quantities (BOQ), with quantity summaries, cost sections and a four-chart dashboard.
 
-## Current source capabilities
+## Windows: easiest way to use it
 
-The supplied Python tool generates an IS 1200-style BOQ workbook from a room schedule, with a dashboard, summary, BOQ items, editable rates and input assumptions. It also includes an optional floor-plan image extraction path that requires an Anthropic API key.
+1. Open https://github.com/shaikadnan53-ship-it/Makaan.ai/releases/latest
+2. Download **BOQ_Generator_Windows.zip** under Assets.
+3. Right-click the ZIP and choose **Extract All**.
+4. Double-click **BOQ_Generator.exe** in the extracted folder.
+5. Click **Save blank input template**. Fill in the blue cells in Excel and save the workbook.
+6. In BOQ Generator, click **Browse**, select the completed workbook, then click **Generate BOQ** and choose where to save the result.
 
-## Initial audit status
+No Python, GitHub account, command prompt or installation is needed to run the Windows application. Windows may display a SmartScreen warning because this independently built application is not code-signed. Only run a copy downloaded from this repository's Releases page.
 
-The original `BOQ_Generator_Tool.zip` archive has been located and reviewed. Python syntax compilation and a template-to-BOQ workbook smoke test passed. The generated workbook opened successfully and contained the expected seven sheets and four dashboard charts.
+## Included in the Windows ZIP
 
-See [TEST-RESULTS.md](./TEST-RESULTS.md) for checks and limitations.
+- `BOQ_Generator.exe` — standalone Windows desktop application.
+- `BOQ_input_template.xlsx` — editable room, openings, settings and rate sheets.
+- `Sample_BOQ_output.xlsx` — example output workbook.
+- `QUICK_START_README.md` — this guide.
 
-## Repository source import
+## Developer setup
 
-The archive's original source files and Excel binaries have not yet been committed here. This folder currently contains documentation only; it is not yet a self-contained build.
+Requires Python 3.10+.
 
-## Engineering and release gates
+```bash
+python -m pip install -r requirements.txt
+python boq_tool.py
+```
 
-- Import the audited source and input/output workbook files.
-- Add automated tests for formulas, units, edge cases and invalid inputs.
-- Independently validate quantities against reviewed manual BOQs.
-- Replace indicative rates with verified local rates.
-- Build and test the Windows executable on a Windows runner.
-- Obtain qualified engineering review before relying on estimates for procurement or construction.
+Generate a workbook from an input template:
 
-**Preliminary estimating tool only. Not a substitute for a reviewed BOQ or qualified engineer's approval.**
+```bash
+python boq_tool.py BOQ_input_template.xlsx -o BOQ_output.xlsx
+```
+
+## Estimating limitations
+
+Rates are illustrative placeholders, not official or current Hyderabad/Telangana SOR/DSR rates. Replace them in the Rates sheet with current rates. Wall lengths, opening quantities and several allowances are approximate and must be checked against dimensioned drawings. RCC frame, foundations and structural design are excluded. Confirm applicable tax treatment for the project. A qualified quantity surveyor/engineer must review and approve the BOQ before tendering, procurement or construction.
