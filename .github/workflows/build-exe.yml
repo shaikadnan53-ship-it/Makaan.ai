@@ -25,6 +25,11 @@ jobs:
       - name: Run automated tests
         working-directory: apps/boq-generator
         run: python -m unittest discover -s tests -v
+      - name: Generate input template and sample workbook
+        working-directory: apps/boq-generator
+        run: |
+          python boq_tool.py --template
+          python boq_tool.py BOQ_input_template.xlsx --output Sample_BOQ_output.xlsx --project "Sample Residential Project"
       - name: Build standalone Windows executable
         working-directory: apps/boq-generator
         run: python -m PyInstaller --clean --noconfirm --onefile --windowed --name BOQ_Generator boq_tool.py
@@ -35,6 +40,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path package | Out-Null
           Copy-Item dist/BOQ_Generator.exe package/
           Copy-Item BOQ_input_template.xlsx package/
+          Copy-Item Sample_BOQ_output.xlsx package/
           Copy-Item README.md package/QUICK_START_README.md
           Compress-Archive -Path package/* -DestinationPath BOQ_Generator_Windows.zip -Force
       - name: Upload build artifact
