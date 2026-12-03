@@ -21,7 +21,7 @@ class BoqGeneratorTests(unittest.TestCase):
             self.assertEqual(wb.sheetnames, ["Dashboard", "Summary", "BOQ", "Rooms", "Inputs", "Rates", "Read Me"])
             self.assertEqual(len(wb["Dashboard"]._charts), 4)
             self.assertGreater(wb["BOQ"].max_row, 10)
-            self.assertEqual(wb["Dashboard"]["B37"].value, "Grand total" if False else wb["Dashboard"]["B37"].value)
+            self.assertGreater(wb["Dashboard"]["B37"].value, 0)
             wb.close()
 
     def test_empty_room_schedule_is_rejected(self):
